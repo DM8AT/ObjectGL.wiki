@@ -1,0 +1,14 @@
+# ObjectGL
+ObjectGL stands for "object oriented [OpenGL](https://www.opengl.org/)". It is a wrapper around the [OpenGL graphics library](https://www.opengl.org/) that wraps not the whole library, but objects types the library contains into C++ classes to make the use of [OpenGL](https://www.opengl.org/) together with C++ easier. Another goal of the library is to be platform-independent, meaning that the library will run on every operating system and every processor as well as graphic card type. To achieve this goal, ObjectGL uses the [SDL library](https://www.libsdl.org/) to simplify window and context creation in a portable way. 
+
+## The library structure
+As being suggested by the name, the library is mostly structured in an object-oriented approach, but in contrast to most object oriented structures it is not really meant to be used trough the default inheritance, but trough encapsulation. Also, the library uses in contrast to a lot of modern C++ - Libraries only raw pointers. To still ensure a memory safe structure, the ownership of all the components except the ownership of the instance / context dose not belong to the programmer, but to the instance the object was first created in. To make it easy to program this structure, the library consists only of one header file that is meant to be included. This file is called "ObjectGL.hpp" and lies in the root directory of the library. 
+
+## How to include the library
+### Linux
+To include the library, compile the library with the included makefile and move the resulting file called "libObjectGL" to the folder you are coding your own program in. Then, move the header file into your project, include it and link the library file (the file called "libObjectGL") to your project. If you want to be able to re-compile the library at any time, you can also copy the whole source code and move it. Then just make sure to copy the makefile and adjust it to your needs or code your own compiling system.
+### Windows
+Currently there is no documentation for windows. 
+
+## Library documentation
+The whole library is documented using [Doxygen](https://www.doxygen.nl/). In a lot of code editors, this results in good tool-tips when hovering over the function, but it also makes it easy to create documentation from the source code. If the documentation with [Doxygen](https://www.doxygen.nl/) dose not explain something as in-depth as needed, this wiki is the correct place to look for further information about some functionality of the library. I will try to keep it up-to-date, but this can be hard as I am a single developer and can't manage too many thinks at once. So any help whit documenting the library is appreciated. 
