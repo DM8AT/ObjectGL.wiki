@@ -19,6 +19,7 @@ The constructor first checks if it is the first instance ever created. If it is,
 ### Destructor
 The destructor is automatically called if the instance is manually deleted or if it runs out of scope. This has the job of cleaning up and freeing the memory allocated for it. The first thing it dose, is to delete all objects of the library that belong to the instance. After that, all windows belonging to this instance are deleted. Next, it looks up its own index in the array of all instances and deletes it. If it fails to find itself, it will throw a runtime error. Second to last, it checks if it is the current instance and if it is the case, it sets the current instance to NULL. At the end it checks if no instances remain. If this is the case, it closes SDL2. 
 ### makeCurrent
+The makeCurrent function is used to make a selected instance the currently active one. First, it sets the variable [oglCurrentInstance](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#oglcurrentinstance), which keeps track of the current instance, to a raw pointer to this instance. If a window is bound to this instance, it will bind the first window ever bound and the own OpenGL context as the current window and context that is being handled. If no window exists, a runtime error will be thrown. 
 ### isCurrent
 ### handleEvent
 ### setVSync
