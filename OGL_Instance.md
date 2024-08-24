@@ -23,12 +23,6 @@ The destructor is automatically called if the instance is manually deleted or if
 The makeCurrent function is used to make a selected instance the currently active one. First, it sets the variable [oglCurrentInstance](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#oglcurrentinstance), which keeps track of the current instance, to a raw pointer to this instance. If a window is bound to this instance, it will bind the first window ever bound and the own OpenGL context as the current window and context that is being handled. If no window exists, a runtime error will be thrown. 
 ### isCurrent
 This function can be used to check if the selected instance is the current instance. This is simply done by comparing the raw pointer of the instance with the raw pointer to the current active instance. 
-### handleEvent
-|Parameter Name|Type|Default|Usage|
-|:-|:-|:-|:-|
-|event|[SDL_Event](https://wiki.libsdl.org/SDL2/SDL_Event)|No default|This is the event to parse to all windows|
-
-This function is used to handle SDL2 events correctly. It loops over all windows the instance has bound and parses the events to them. If a window recognizes that an event was meant for it, it will store it and break from the loop. Then it returns weather the event was meant for one of the own windows. 
 ### setVSync
 |Parameter Name|Type|Default|Usage|
 |:-|:-|:-|:-|
@@ -38,11 +32,39 @@ This function is used to enable or disable VSync. If true is inputted, VSync wil
 ### usingVSync
 This function can be used to get if VSync is enabled. If VSync is enabled, true will be returned, otherwise false. 
 ## back-end functions
+The functions listed here are not meant to be used by the programmer interfacing with the library. The functions are important for the internal working of the library. It is heavily discouraged to use these functions in code as this can easily lead to memory leaks. They are listed here for information and for the completeness of the function list. 
 ### registerWindow
+|Parameter Name|Type|Default|Usage|
+|:-|:-|:-|:-|
+|window|[OGL_Window*](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_window)|No default|This is used to store the selected window. Null is not accepted and will lead to segmentation faults.|
+
+First, the new window is stored in an internal stack of windows. It then is checked if an OpenGL context already exists. If not, a new context is created and stored. Then, the context is made current together with the new window. After that, GLEW is tantalized. After this point, all OpenGL-dependend classes can be used. If the installation fails, a runtime error is thrown. After that, VSync is disabled and the pointer to the current instance (now this instance) is set correctly. 
 ### removeWindow
+|Parameter Name|Type|Default|Usage|
+|:-|:-|:-|:-|
+|window|[OGL_Window*](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_window)|No default|This pointer is used to identify the window to remove.|
+
+This searches the window in all stored pointers. If the window is not found, the function will return without an error. If the window is found, it will be deleted from the internal stack, but the object will still exist itself. The ownership is given to whatever called this function. 
 ### registerBindable
+|Parameter Name|Type|Default|Usage|
+|:-|:-|:-|:-|
+|bindable|[OGL_BindableBase*](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_bindablebase)|No default|This pointer is what is going to be stored. Nullpointers will lead to segmentation faults.|
+
+This function simply stores the pointer it is inputted. 
 ### removeBindable
-## removeWindow
+|Parameter Name|Type|Default|Usage|
+|:-|:-|:-|:-|
+|bindable|[OGL_BindableBase*](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_bindablebase)|No default|This is a pointer to the element that should be removed.|
+
+The function searches the pointer in the internal list of bound objects. If the object is not found, the function will return without an error. If the object is found, it will be removed from the internal stack and ownership of the object is given to whatever called this function. 
+### getContext
+This simply returns the internal stored OpenGL context or NULL if no context exists. 
+### handleEvent
+|Parameter Name|Type|Default|Usage|
+|:-|:-|:-|:-|
+|event|[SDL_Event](https://wiki.libsdl.org/SDL2/SDL_Event)|No default|This is the event to parse to all windows|
+
+This function is used to handle SDL2 events correctly. It loops over all windows the instance has bound and parses the events to them. If a window recognizes that an event was meant for it, it will store it and break from the loop. Then it returns weather the event was meant for one of the own windows. 
 # Overview of private variables
 ## windows
 ## bindables
