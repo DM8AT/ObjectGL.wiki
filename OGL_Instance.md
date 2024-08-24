@@ -17,6 +17,7 @@ The first function you are forced to interact with is the constructor of the ins
 |profile|[OGL_ProfileType](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_profiletype)|OGL_PROFILE_COMPATIBLE|This specifies what type of OpenGL context to create|
 The constructor first checks if it is the first instance ever created. If it is, it initializes SDL2 and SDL2-image and sets the correct OpenGL context version specification. In every case, it will store a raw pointer to this instance in the behind-the-scenes variable [oglAllInstances](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#oglallinstances). 
 ### Destructor
+The destructor is automatically called if the instance is manually deleted or if it runs out of scope. This has the job of cleaning up and freeing the memory allocated for it. The first thing it dose, is to delete all objects of the library that belong to the instance. After that, all windows belonging to this instance are deleted. Next, it looks up its own index in the array of all instances and deletes it. If it fails to find itself, it will throw a runtime error. Second to last, it checks if it is the current instance and if it is the case, it sets the current instance to NULL. At the end it checks if no instances remain. If this is the case, it closes SDL2. 
 ### makeCurrent
 ### isCurrent
 ### handleEvent
