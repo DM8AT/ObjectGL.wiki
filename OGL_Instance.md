@@ -66,7 +66,36 @@ This simply returns the internal stored OpenGL context or NULL if no context exi
 
 This function is used to handle SDL2 events correctly. It loops over all windows the instance has bound and parses the events to them. If a window recognizes that an event was meant for it, it will store it and break from the loop. Then it returns weather the event was meant for one of the own windows. 
 # Overview of private variables
+Following is a full list of all private variables. These variables are marked as private, so they are hidden from classes that inherit from this class. This is done because the class is not meant as a base class. 
 ## windows
+|Field|Information|Further description|
+|:-|:-|:-|
+|Type|std::vector<[OGL_Window*](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_window)>|A list of all bound windows|
+|Default|Empty array|The default is an empty array. The size is 0.|
+|Nullable|False|The pointers in the vector are not allowed to be NULL. If they are, segmentation faults are going to occur.|
+
+This variable is used to track all windows bound to this instance. 
 ## bindables
+|Field|Information|Further description|
+|:-|:-|:-|
+|Type|std::vector<[OGL_BindableBase*](https://github.com/DM8AT/ObjectGL/wiki/Table-of-Contents#ogl_bindablebase)>|A list of all bound objects that are able to bind to instances|
+|Default|Empty array|The default is an empty array. The size is 0.|
+|Nullable|False|The pointers in the vector are not allowed to be NULL. If they are, segmentation faults are going to occur.|
+
+This variable is used to keep track of all bound objects for this instance. 
 ## context
+|Field|Information|Further description|
+|:-|:-|:-|
+|Type|[SDL_GLContext](https://wiki.libsdl.org/SDL2/SDL_GLContext)|The actual OpenGL context or NULL if none exists|
+|Default|NULL|By default, this is a nullpointer|
+|Nullable|True|This variable is allowed to be NULL.|
+
+This variable is used to store the OpenGL context so it can be re-bound if it is unbound and it can properly be deleted. 
 ## vsync
+|Field|Information|Further description|
+|:-|:-|:-|
+|Type|bool|Is VSync enabled or disabled?|
+|Default|false|By default, VSync is disabled.|
+|Nullable|False|This variable can not be the Nullpointer, because it is a boolean type.|
+
+This variable stores if VSync is enabled or disabled to give this information to the user if it is requested. 
