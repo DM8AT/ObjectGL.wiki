@@ -27,6 +27,8 @@ Strings are just a string implementation in C++. The default char arrays can't b
 Here is a full list of all classes and a short overview of their purpose in the library. If they wrap around an OpenGL object, a link to the Khronos wiki of the object is also given. 
 ### OGL_Instance
 This class contains a single instance, or context, of OpenGL. Each instance has their own objects and objects can not be shared between contexts. A single context can draw to multiple windows. In that case, the same objects can be accessed from all windows. There must be at least one instance before any OpenGL-dependend class can be created. 
+
+The full information about the instance class can be found [here](https://github.com/DM8AT/ObjectGL/wiki/OGL_Instance).
 ### OGL_BindableBase
 This class is more likely to be used behind-the-scenes. It is used to register objects to the instance, which gives the full memory ownership to the currently bound instance. More information can be found [here](#ogl_bindablebase-1)
 ### OGL_Window
