@@ -110,7 +110,7 @@ This class is a base class, which is meant to be inherited from by all classes t
 ## Functions
 Here is a list that contains information about all functions that are only available when using the library with access to the back end. 
 ### OGL_Instance
-The instance class contains a few functions that are only available with back end access. The full list can be found in [this](https://github.com/404) section of the specification of the instance class. 
+The instance class contains a few functions that are only available with back end access. The full list can be found in [this](https://github.com/DM8AT/ObjectGL/wiki/OGL_Instance#back-end-functions) section of the specification of the instance class. 
 ## Variables
 The most used feature in the back end are the external variables, which are used to store the state and share data between all instances and all class instances of the library. 
 ### oglCurrentInstance
